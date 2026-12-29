@@ -1,0 +1,68 @@
+{
+ "type": "object",
+ "required": [
+  "contact",
+  "folders",
+  "projects",
+  "services",
+  "assets"
+ ],
+ "properties": {
+  "contact": {
+   "type": "object",
+   "required": [
+    "email",
+    "phone"
+   ]
+  },
+  "folders": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "key",
+     "name"
+    ]
+   }
+  },
+  "projects": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "folder",
+     "title",
+     "spec"
+    ],
+    "properties": {
+     "spec": {
+      "type": "boolean"
+     },
+     "media": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "services": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "options"
+    ]
+   }
+  },
+  "assets": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^assets/"
+   }
+  }
+ }
+}

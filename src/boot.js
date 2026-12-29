@@ -1,0 +1,1 @@
+(() => { let t; try { t = localStorage.getItem('theme'); } catch {} try { const l = localStorage.getItem('lang'); if (l === 'ar' || l === 'fr') { document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; } } catch {} document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'light'); })();
